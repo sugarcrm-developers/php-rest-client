@@ -11,6 +11,9 @@ use MRussell\REST\Auth\AuthControllerInterface;
 use Psr\Http\Message\MessageInterface;
 use Sugarcrm\REST\Endpoint\Generic;
 use Sugarcrm\REST\Endpoint\Integrate;
+use Sugarcrm\REST\Endpoint\BpmBusinessRule;
+use Sugarcrm\REST\Endpoint\BpmEmailTemplate;
+use Sugarcrm\REST\Endpoint\BpmProcess;
 use Sugarcrm\REST\Endpoint\MLPackage;
 use Sugarcrm\REST\Endpoint\ModuleLoader;
 use Sugarcrm\REST\Endpoint\Ping;
@@ -48,6 +51,9 @@ use Sugarcrm\REST\Endpoint\Provider\SugarEndpointProvider;
  * @method Note note(string $id = null) -
  * @method ModuleLoader moduleLoader() -
  * @method MLPackage mlp(string $id = null)
+ * @method BpmProcess bpmProcess(string $id = null)
+ * @method BpmBusinessRule bpmBusinessRule(string $id = null)
+ * @method BpmEmailTemplate bpmEmailTemplate(string $id = null)
  * @method Integrate integrate(string $module = '', string $id = '')
  * @method Rest rest(string $endpoint = '')
  */
