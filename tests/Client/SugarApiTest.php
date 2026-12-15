@@ -7,6 +7,9 @@
 namespace Sugarcrm\REST\Tests\Client;
 
 use PHPUnit\Framework\TestCase;
+use Sugarcrm\REST\Endpoint\BpmBusinessRule;
+use Sugarcrm\REST\Endpoint\BpmEmailTemplate;
+use Sugarcrm\REST\Endpoint\BpmProcess;
 use Sugarcrm\REST\Endpoint\Bulk;
 use Sugarcrm\REST\Endpoint\Generic;
 use Sugarcrm\REST\Endpoint\Smart;
@@ -342,6 +345,16 @@ class SugarApiTest extends TestCase
 
         $Endpoint = $Client->ping();
         $this->assertInstanceOf(Ping::class, $Endpoint);
+
+        $Endpoint = $Client->bpmProcess('p1');
+        $this->assertInstanceOf(BpmProcess::class, $Endpoint);
+        $this->assertEquals('p1', $Endpoint->getId());
+
+        $Endpoint = $Client->bpmBusinessRule();
+        $this->assertInstanceOf(BpmBusinessRule::class, $Endpoint);
+
+        $Endpoint = $Client->bpmEmailTemplate();
+        $this->assertInstanceOf(BpmEmailTemplate::class, $Endpoint);
 
         $Endpoint = $Client->search();
         $this->assertInstanceOf(Search::class, $Endpoint);

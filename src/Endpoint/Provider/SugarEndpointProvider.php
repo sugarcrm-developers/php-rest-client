@@ -10,6 +10,9 @@ use MRussell\REST\Endpoint\Data\ValidatedEndpointData;
 use MRussell\REST\Endpoint\Provider\VersionedEndpointProvider;
 use Sugarcrm\REST\Auth\SugarOAuthController;
 use Sugarcrm\REST\Endpoint\AuditLog;
+use Sugarcrm\REST\Endpoint\BpmBusinessRule;
+use Sugarcrm\REST\Endpoint\BpmEmailTemplate;
+use Sugarcrm\REST\Endpoint\BpmProcess;
 use Sugarcrm\REST\Endpoint\Email;
 use Sugarcrm\REST\Endpoint\Integrate;
 use Sugarcrm\REST\Endpoint\MLPackage;
@@ -155,6 +158,21 @@ class SugarEndpointProvider extends VersionedEndpointProvider
         [
             self::ENDPOINT_NAME => 'mlp',
             self::ENDPOINT_CLASS => MLPackage::class,
+            self::ENDPOINT_PROPERTIES => [],
+        ],
+        [
+            self::ENDPOINT_NAME => 'bpmProcess',
+            self::ENDPOINT_CLASS => BpmProcess::class,
+            self::ENDPOINT_PROPERTIES => [],
+        ],
+        [
+            self::ENDPOINT_NAME => 'bpmBusinessRule',
+            self::ENDPOINT_CLASS => BpmBusinessRule::class,
+            self::ENDPOINT_PROPERTIES => [],
+        ],
+        [
+            self::ENDPOINT_NAME => 'bpmEmailTemplate',
+            self::ENDPOINT_CLASS => BpmEmailTemplate::class,
             self::ENDPOINT_PROPERTIES => [],
         ],
         [
